@@ -29,7 +29,6 @@
 
 ## Po wydaniu 1.3.0
 
-- Wypchnąć gałąź i otagować: `git push origin source:main`, `git tag -a v1.3.0`, `git push origin v1.3.0`. Link instalatora pobiera `main`, więc do tego czasu uczniowie mają starą wersję.
 - Przetestować pogodę z przyszłości na prawdziwych prognozach (np. MET Norway), bo test z idealną pogodą obniża błąd o 3–6%. Prognozy trzeba zbierać na bieżąco, żeby ocena była uczciwa.
 - Eksperymenty powinny same ostrzegać, gdy w okresie testowym brakuje pogody (to dało dwa błędne wnioski). Dodać kontrolę w `experiment_direct_horizon.py`.
 - Stara metoda (`backtest_horizon.py`) liczy horyzont po wierszach, więc po brakującej godzinie przesuwa się o godzinę. Przed kolejnym porównaniem metod wyrównać dane do pełnej siatki godzinowej.
