@@ -106,6 +106,7 @@ def horizon_errors(pipe, df, test_start, max_horizon, step_hours, jobs, raw_path
 def main():
     ap = argparse.ArgumentParser(description="Wplyw dlugosci historii uczenia na dokladnosc prognozy PM10")
     ap.add_argument("--csv-path", default=str(BASE / "data" / "merged_hourly.csv"))
+    ap.add_argument("--data-end", default=None, help="Obetnij dane po tej chwili (do powtorzenia opublikowanych wynikow)")
     ap.add_argument("--test-start", default="2026-01-01")
     ap.add_argument("--windows", type=float, nargs="+", default=[0.5, 1, 2, 3, 4], help="dlugosci historii w latach")
     ap.add_argument("--n-estimators", type=int, default=200)
@@ -118,6 +119,8 @@ def main():
     args = ap.parse_args()
 
     df = load_prepared(Path(args.csv_path))
+    if args.data_end:
+        df = df[df["timestamp"] <= pd.Timestamp(args.data_end)].reset_index(drop=True)
     test_start = pd.Timestamp(args.test_start)
     rows = []
     for years in args.windows:

@@ -20,7 +20,7 @@ def test_parse_handles_space_padded_station_names():
     out = m._parse_synop(df)
     assert sorted(out["stacja"]) == ["Koszalin", "Ustka"]
     assert out["temperatura"].iloc[0] == 7.6
-    assert out["timestamp"].iloc[0] == pd.Timestamp("2024-01-01 00:00")
+    assert out["timestamp"].iloc[0] == pd.Timestamp("2024-01-01 01:00")  # UTC -> UTC+1
 
 
 def test_parse_empty_and_unknown_stations():

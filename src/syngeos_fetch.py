@@ -21,6 +21,10 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strefa_czasu import teraz_cet  # noqa: E402
 
 
 def extract_json_block_with_key(text: str, key: str) -> dict | None:
@@ -268,7 +272,7 @@ def main():
             # spróbuj wydobyć deviceId z URL (jeśli nie podano globalnie)
             m = re.search(r"deviceId=(\d+)", u)
             dev = m.group(1) if m else (args.device or "")
-            ts = datetime.now().replace(microsecond=0)
+            ts = teraz_cet().replace(microsecond=0)
             # Remove redundant columns before saving
             row = {
                 "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),

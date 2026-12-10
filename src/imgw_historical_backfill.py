@@ -35,6 +35,10 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strefa_czasu import utc_na_cet  # noqa: E402
 
 BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / "data"
@@ -83,6 +87,7 @@ def _parse_synop(df: pd.DataFrame) -> pd.DataFrame:
         dict(year=df["ROK"], month=df["MC"], day=df["DZ"], hour=df["GG"]),
         errors="coerce",
     )
+    df["timestamp"] = utc_na_cet(df["timestamp"])  # IMGW podaje UTC
     df["temperatura"] = pd.to_numeric(df["TEMP"], errors="coerce")
     df["predkosc_wiatru"] = pd.to_numeric(df["FWR"], errors="coerce")
     # kierunek wiatru w stopniach (0-360); przy ciszy (predkosc 0) kierunek jest bez znaczenia

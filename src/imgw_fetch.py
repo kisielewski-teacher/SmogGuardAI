@@ -8,6 +8,10 @@ import argparse
 import pandas as pd
 import requests
 from dotenv import load_dotenv
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strefa_czasu import utc_na_cet  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
@@ -59,6 +63,7 @@ def normalize(df: pd.DataFrame, stations_filter: list[str] | None = None) -> pd.
         near.get("data_pomiaru", "") + " " + near.get("godzina_pomiaru", "").astype(str).str.zfill(2) + ":00:00",
         errors="coerce"
     )
+    near["timestamp"] = utc_na_cet(near["timestamp"])  # IMGW podaje UTC
     cols = [
         "stacja", "timestamp", "temperatura", "predkosc_wiatru", "kierunek_wiatru",
         "wilgotnosc_wzgledna", "suma_opadu", "cisnienie"

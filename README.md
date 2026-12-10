@@ -229,7 +229,7 @@ Ten sam skrypt `predict_pm10.py`, tylko wskazuje na model PM2.5 — wynik trafia
 
 Skrypt `backtest_pm10.py` sprawdza wstecznie błąd **1-krokowy** (h+1) — jak dobrze model przewidywał wartość PM10 mając dostęp do prawdziwych opóźnień z poprzednich godzin. Wynik (plik `outputs/pm10_backtest_YYYYMMDD_HHMMSS.csv`) zawiera kolumny `y_true` (prawdziwe pomiary) i `y_pred` (prognozy modelu).
 
-Osiągane metryki walidacyjne modelu (na zbiorze wydzielonym chronologicznie): MAE ≈ 1.8–3.2 µg/m³, R² ≈ 0.88 (dokładne wartości z ostatniego treningu — plik `logs/train_pm10_rf.log`).
+Osiągane metryki walidacyjne modelu (na zbiorze wydzielonym chronologicznie): MAE ≈ 3,4 µg/m³, R² ≈ 0,74 (dokładne wartości z ostatniego treningu — plik `logs/train_pm10_rf.log`).
 
 **Uwaga o uczciwości liczb.** `backtest_pm10.py` ocenia model także na danych, na których się uczył, więc jego
 MAE jest optymistyczne. Do oceny dokładności służy **`src/experiment_direct_horizon.py`** (ocena poza próbą), który
@@ -237,14 +237,13 @@ wypełnia zakładkę **„Dokładność prognozy”** (`outputs/pm10_horizon_acc
 
 | Horyzont | Zgadywanie „bez zmian” | Model | Poprawa |
 | --- | --- | --- | --- |
-| 24 h | 7,05 µg/m³ | 5,58 | o 21% |
+| 24 h | 7,05 µg/m³ | 5,53 | o 22% |
 | 72 h | 7,96 µg/m³ | 5,87 | o 26% |
 
 Starszy `backtest_horizon.py` (rekurencyjny, w próbie) zostaje w repozytorium wyłącznie do porównań historycznych.
 
-Dla PM2.5 (dane szacowane, patrz Krok 5) walidacyjne MAE ≈ 2.7 µg/m³, ale R² wychodzi
-**ujemny** (ok. -10) — nie dlatego, że model jest bezużyteczny, tylko dlatego, że sam cel
-(wartości rzędu 1-4 µg/m³ latem) ma bardzo małą wariancję, więc R² jest tu mylącą miarą.
+Dla PM2.5 (dane szacowane, patrz Krok 5) walidacyjne MAE ≈ 2,3 µg/m³, R² ≈ 0,79. Te liczby mówią,
+jak dobrze model odtwarza **szacunek** z PM10, a nie rzeczywiste PM2.5, którego stacja nie mierzy.
 Liczby te są pokazane w dashboardzie bez upiększania — to element uczciwości danych w tym
 projekcie.
 
@@ -308,7 +307,7 @@ Ten panel jest tym, który otwiera się automatycznie po `run_full_pipeline.bat`
 - **Pasek KPI na górze** — aktualny PM10, prognoza za 24h/48h/72h, każda wartość z kategorią jakości powietrza wg progów GIOŚ (kolor tła: zielony → fioletowy).
 - **Plakietkę wiarygodności danych** — jawna informacja, że PM10 pochodzi z oficjalnego archiwum GIOŚ, a pogoda z IMGW (nie z danych syntetycznych).
 - **Rozwijane „O projekcie"** — metodologia w skrócie, przeznaczona do prezentacji (np. komisji konkursowej).
-- **Zakładkę „Dokładność prognozy"** — wykres błędu (MAE/RMSE) w funkcji horyzontu h=1..72h, **porównanie z prognozą naiwną „bez zmian"** (model musi ją pokonywać, żeby mieć sens — powyżej ok. 22h przestaje), oraz **wyjaśnialność modelu**: wykres ważności cech (feature importance) z prostym tłumaczeniem "na czym model się opiera" zamiast czarnej skrzynki.
+- **Zakładkę „Dokładność prognozy"** — wykres błędu (MAE/RMSE) w funkcji horyzontu h=1..72h, **porównanie z prognozą naiwną „bez zmian"** (model musi ją pokonywać, żeby mieć sens), oraz **wyjaśnialność modelu**: wykres ważności cech (feature importance) z prostym tłumaczeniem "na czym model się opiera" zamiast czarnej skrzynki.
 - Zakładki: Historia PM, Rzeczywiste vs prognoza (z czytelną legendą kolorów), Predykcja (z tabelą godzina-po-godzinie i kolorami kategorii), **PM2.5** (ta sama architektura co PM10 — pokazuje pasek postępu zbierania danych, dopóki nie ma jeszcze 72h historii), Dokładność prognozy, Pogoda.
 
 Po chwili w konsoli pojawią się adresy:
@@ -335,7 +334,7 @@ Panel (`src/streamlit_pm10_dashboard.py`) zawiera następujące sekcje:
 | **Linia pomarańczowa przerywana** | Średnia krocząca 24h — wygładza krótkotrwałe skoki |
 | **Linia niebieska** | Prognoza historyczna (model vs rzeczywistość) |
 | **Linia zielona przerywana** | Prognoza przyszłości (następne 24h) |
-| **Zielony obszar** | Przedział ufności prognozy (±15% od wartości prognozy) |
+| **Zielony obszar** | Przedział niepewności 80% (kalibrowany) |
 | **Linia pionowa szara** | Granica historia/przyszłość |
 | **Strefy kolorystyczne** | Zielona < 45, żółta 45–75, czerwona 75–150, fioletowa > 150 µg/m³ |
 
@@ -503,15 +502,16 @@ Sprawdź logi w folderze `logs/` — każdy krok potoku zapisuje tam swój rapor
 | Algorytm pomocniczy | Random Forest (scikit-learn) — dopasowanie do historii |
 | Liczba drzew | 300 |
 | `min_samples_leaf` | 10 (patrz niżej — dobrane empirycznie) |
-| Rozmiar pliku modelu | ~3,5 MB (PM10), ~3,8 MB (PM2.5) — kompresja joblib `compress=6` |
+| Rozmiar pliku modelu | ~24 MB (PM10), ~24 MB (PM2.5) — kompresja joblib `compress=6` |
 | Horyzont prognozy | 72 godziny (prognoza bezpośrednia) |
 | Częstotliwość aktualizacji | Co godzinę |
-| MAE (walidacja, chronologiczny podział 80/20) | ~2,94 µg/m³ (PM10) |
-| R² (walidacja, chronologiczny podział 80/20) | ~0,59 (PM10) |
+| MAE (walidacja, chronologiczny podział 80/20) | ~3,38 µg/m³ (PM10) |
+| R² (walidacja, chronologiczny podział 80/20) | ~0,74 (PM10) |
 | Błąd w funkcji horyzontu (h=1..72h) | zobacz `outputs/pm10_horizon_accuracy.csv` / zakładka „Dokładność prognozy" |
 | Minimalna liczba wierszy do treningu | 72 godziny (3 doby) |
 
-**Dlaczego `min_samples_leaf=10`, a nie domyślne 1?** Bez ograniczenia (domyślne ustawienie
+**Dlaczego `min_samples_leaf=10`, a nie domyślne 1?** (Pomiar z początku projektu, na ok. 10 miesiącach
+danych; dzisiejsze liczby są w tabeli wyżej.) Bez ograniczenia (domyślne ustawienie
 scikit-learn) drzewa rosną aż każdy liść ma pojedynczą próbkę — dopasowują się do szumu
 pojedynczych pomiarów, a plik modelu waży **~130 MB**. Sprawdziłem empirycznie kilkanaście
 wartości `min_samples_leaf` (1–50) na tych samych danych walidacyjnych: okazało się, że

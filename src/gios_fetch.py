@@ -11,9 +11,12 @@ cyklicznie, np. co godzinę z run_hourly.bat).
 """
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+import sys
 import requests
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strefa_czasu import teraz_cet  # noqa: E402
 
 API_BASE = "https://api.gios.gov.pl/pjp-api/v1/rest"
 OUT = Path(__file__).resolve().parents[1] / "data" / "gios_slupsk.csv"
@@ -223,8 +226,8 @@ def main():
         selected = [s for s in sensors if (s.get("param") or {}).get("paramCode")]
         vals = _pick_values(selected)
 
-        # build row for current last-full-hour (Europe/Warsaw naive, spójnie z resztą pipeline'u)
-        now = datetime.now(ZoneInfo("Europe/Warsaw")).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+        # build row for current last-full-hour (UTC+1, jak archiwum GIOŚ i reszta pipeline'u)
+        now = teraz_cet().replace(minute=0, second=0, microsecond=0)
         row = {"timestamp": now, "station": station_name}
         for k in TARGET_CODES:
             row[k] = vals.get(k)

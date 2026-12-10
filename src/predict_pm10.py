@@ -84,7 +84,7 @@ def fetch_weather_forecast(horizon: int, lat: float = 54.463, lon: float = 17.04
         f"?latitude={lat}&longitude={lon}"
         f"&hourly=temperature_2m,relative_humidity_2m,surface_pressure,"
         f"wind_speed_10m,wind_gusts_10m"
-        f"&forecast_days={forecast_days}&timezone=Europe/Warsaw&wind_speed_unit=ms"
+        f"&forecast_days={forecast_days}&timezone=Etc%2FGMT-1&wind_speed_unit=ms"
     )
     try:
         r = _requests.get(url, timeout=15)

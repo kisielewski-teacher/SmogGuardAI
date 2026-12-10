@@ -16,6 +16,27 @@ i w panelu (pasek boczny).
    w `VERSION` zgadza się z najnowszym wpisem tutaj.
 4. Oznacz commit tagiem i wyślij go: `git tag -a vX.Y.Z -m "Wersja X.Y.Z"`, potem `git push origin vX.Y.Z`.
 
+## [1.3.0] — 2026-12-10
+
+### Naprawiono
+
+- Pogoda IMGW (czas UTC) była przesunięta o godzinę względem PM10 z archiwum GIOŚ (UTC+1). Cały projekt
+  liczy teraz czas w UTC+1 (`src/strefa_czasu.py`); zapisane dane są przeliczone, modele przetrenowane.
+- Dwa błędne wnioski w dokumentach i prezentacji, spowodowane brakiem pogody na końcu okresu testowego:
+  pogoda z przyszłości jednak może pomóc (błąd niższy o 3–6% przy idealnej prognozie), a zysk z kierunku
+  wiatru jest na granicy szumu. Wszystkie liczby policzone od nowa.
+
+### Dodano
+
+- Analiza opisowa do konkursu: `src/analiza_opisowa.py`, wykresy i tabele w `outputs/analiza/`.
+- `src/experiment_blend.py` (mieszanie metod) i opcja `--data-end` w eksperymentach, żeby wyniki z
+  dokumentów dało się powtórzyć.
+- Pogoda IMGW za listopad 2026.
+
+### Usunięto
+
+- `Aktualizuj_Edge.bat`.
+
 ## [1.2.1] — 2026-11-25
 
 ### Naprawiono

@@ -51,6 +51,7 @@ def valid_origins(df, test_start, max_h, step, warmup=24):
 def main():
     ap = argparse.ArgumentParser(description="Prognoza bezposrednia (osobny model na kazdy horyzont) vs rekurencyjna")
     ap.add_argument("--csv-path", default=str(BASE / "data" / "merged_hourly.csv"))
+    ap.add_argument("--data-end", default=None, help="Obetnij dane po tej chwili (do powtorzenia opublikowanych wynikow)")
     ap.add_argument("--test-start", default="2026-01-01")
     ap.add_argument("--test-days", type=int, default=0,
                     help="Jesli > 0: okres testowy = ostatnie N dni danych (aktualizuje sie sam z biegiem czasu)")
@@ -74,6 +75,8 @@ def main():
     args = ap.parse_args()
 
     df = load_grid(Path(args.csv_path))
+    if args.data_end:
+        df = df.loc[:args.data_end]
     if args.test_days > 0:
         test_start = df[TARGET].last_valid_index().normalize() - pd.Timedelta(days=args.test_days)
     else:
