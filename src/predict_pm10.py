@@ -7,7 +7,7 @@ z wyrównaniem startu do ostatniego pomiaru (GIOŚ) przez --align-to.
 Użycie:
 py src\\predict_pm10.py ^
   --features data\\features_pm10.csv ^
-  --model models\\pm10_rf.pkl ^
+  --model models\\pm10_pipeline.pkl ^
   --out outputs\\pm10_pred_latest.csv ^
   --horizon 24 ^
   --align-to data\\gios_slupsk.csv ^
@@ -189,7 +189,7 @@ def iterative_future_predict(pipe, df_hist: pd.DataFrame, time_col: str,
 def build_parser():
     ap = argparse.ArgumentParser(description="Predykcja PM10 (24h) z wyrównaniem do WAQI.")
     ap.add_argument("--features", required=True, help="CSV z cechami (data/features_pm10.csv)")
-    ap.add_argument("--model", required=True, help="Model (models/pm10_rf.pkl)")
+    ap.add_argument("--model", required=True, help="Model (models/pm10_pipeline.pkl)")
     ap.add_argument("--out", required=True, help="Wyjście CSV (outputs/pm10_pred_latest.csv)")
     ap.add_argument("--time-col", default="timestamp", help="Kolumna czasu (domyślnie: timestamp)")
     ap.add_argument("--predict-all", action="store_true", help="Licz dla wszystkich wierszy cech")

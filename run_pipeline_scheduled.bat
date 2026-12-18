@@ -20,8 +20,19 @@ set "ACTIVATE=%VENV_DIR%\Scripts\activate.bat"
 
 echo [INFO] Project dir: %PROJ_DIR%
 
+REM --- Blokada: tylko jedna kopia naraz (inne zadanie Harmonogramu albo reczne uruchomienie w trakcie = ta kopia konczy sie od razu) ---
+if not exist "%PROJ_DIR%\logs" mkdir "%PROJ_DIR%\logs"
+set "LOCK=%PROJ_DIR%\logs\pipeline.lock"
+REM blokada starsza niz 45 min to pozostalosc po przerwanym uruchomieniu (pelny przebieg trwa kilka minut)
+powershell -NoProfile -Command "if (Test-Path -LiteralPath '%LOCK%') { if ((Get-Item -LiteralPath '%LOCK%').LastWriteTime -lt (Get-Date).AddMinutes(-45)) { Remove-Item -LiteralPath '%LOCK%' -Recurse -Force } }" >nul 2>&1
+mkdir "%LOCK%" >nul 2>&1
+if errorlevel 1 (
+  echo [INFO] Inna kopia pipeline'u juz dziala - ta konczy sie bez zmian.
+  exit /b 0
+)
+
 REM --- Sprawdz Pythona, .venv i pakiety (instaluje, jesli czegos brakuje) ---
-call "%PROJ_DIR%\ensure_env.bat" || exit /b 1
+call "%PROJ_DIR%\ensure_env.bat" || (rmdir "%LOCK%" >nul 2>&1 & exit /b 1)
 call "%ACTIVATE%"
 
 if not exist "%PROJ_DIR%\logs" mkdir "%PROJ_DIR%\logs"
@@ -58,7 +69,7 @@ if %RC% neq 0 echo [WARN] features.py failed
 
 echo.
 echo [STEP] 4/12 - Trening modelu PM10 (pipeline)
-"%PY%" "%PROJ_DIR%\src\train_pm10_rf.py" --time-col timestamp --lags 1 3 6 12 24 --rolling 3 6 12 24 --n-estimators 300 >>"%PROJ_DIR%\logs\train_pm10_rf.log" 2>&1
+"%PY%" "%PROJ_DIR%\src\train_pm10_rf.py" --time-col timestamp --test-start 2026-01-01 --lags 1 3 6 12 24 --rolling 3 6 12 24 --n-estimators 300 >>"%PROJ_DIR%\logs\train_pm10_rf.log" 2>&1
 set "RC=%ERRORLEVEL%"
 if %RC% neq 0 echo [WARN] train_pm10_rf failed
 
@@ -158,5 +169,6 @@ echo.
 echo [STEP] 12/12 - koniec
 echo [OK] Pipeline (scheduled) zakonczony - %DATE% %TIME%
 
+rmdir "%LOCK%" >nul 2>&1
 endlocal
 exit /b 0

@@ -21,6 +21,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from utils_features import resolve_best_target_alias
+from split import metrics_by_part, TEST_START
 
 # --- Kompatybilność unpickle (alias klas z treningu do __main__) ---
 # Upewnij się, że 'src' jest na ścieżce importów; jeśli odpalasz `py src\backtest_pm10.py`,
@@ -186,7 +187,10 @@ def main():
     out.to_csv(out_path, index=False)
 
     print("Zapisano backtest do:", out_path)
-    print(f"MAE={mae:.3f}, RMSE={rmse:.3f}, MAPE={mape:.1f}%")
+    print(f"[CALOSC, w tym dane treningowe - nie jest oceną] MAE={mae:.3f}, RMSE={rmse:.3f}, MAPE={mape:.1f}%")
+    mp = metrics_by_part(out, args.time_col, TEST_START)
+    for k, lab in (("trening", "okres treningowy - DOPASOWANIE, nie ocena"), ("test", f"okres testowy od {TEST_START} - ocena TYLKO gdy model uczono na danych sprzed tej daty (src/train_pm10_rf.py --test-start, experiment_direct_horizon.py)")):
+        print(f"{lab}: n={mp[k]['n']}, MAE={mp[k]['MAE']:.3f}, RMSE={mp[k]['RMSE']:.3f}")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ r"""
 predict.py — generuje plik z prognozą PM10 na podstawie tabeli cech i zapisanego modelu.
 
 Użycie:
-    py src\predict.py --features data\features_pm10.csv --model models\pm10_rf.pkl --out outputs\pm10_pred_latest.csv
+    py src\predict.py --features data\features_pm10.csv --model models\<model>.pkl --out outputs\pm10_pred_latest.csv
 
 Wejście (features):
 - Plik CSV z kolumną czasu (np. 'timestamp') oraz kolumnami cech (numerycznymi).
@@ -23,7 +23,7 @@ import joblib
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Predykcja PM10 z tabeli cech i modelu.")
     ap.add_argument("--features", required=True, help="Ścieżka do pliku cech (CSV), np. data/features_pm10.csv")
-    ap.add_argument("--model", required=True, help="Ścieżka do pliku modelu, np. models/pm10_rf.pkl")
+    ap.add_argument("--model", required=True, help="Ścieżka do pliku modelu, np. models/pm10_pipeline.pkl")
     ap.add_argument("--out", required=True, help="Ścieżka wyjściowa CSV, np. outputs/pm10_pred_latest.csv")
     ap.add_argument("--time-col", default="timestamp", help="Nazwa kolumny czasu (domyślnie: timestamp)")
     ap.add_argument("--predict-all", action="store_true",

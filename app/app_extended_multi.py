@@ -17,6 +17,9 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from split import TEST_START, metrics_by_part  # wspólny podział trening/test
 
 try:
     import altair as alt
@@ -492,9 +495,10 @@ pomiarami z archiwum GIOŚ (skrypt `gios_real_backfill.py`).
 st.divider()
 
 # --- zakładki ---
-tab_hist, tab_compare, tab_future, tab_pm25, tab_accuracy, tab_norms, tab_weather, tab_wind = st.tabs([
+tab_hist, tab_fit, tab_compare, tab_future, tab_pm25, tab_accuracy, tab_norms, tab_weather, tab_wind = st.tabs([
     "Historia PM",
-    "Rzeczywiste vs prognoza",
+    "Dopasowanie do historii",
+    "Test i prognoza (od 2026)",
     "Predykcja (tylko przyszłość)",
     "PM2.5",
     "Dokładność prognozy",
@@ -542,9 +546,79 @@ with tab_hist:
         elif hist_plot is not None:
             st.line_chart(hist_plot.set_index("timestamp")[["pm10"]])
 
-# --- Tab 2: Rzeczywiste vs prognoza ---
+# --- metryki z podziału trening/test (wspólne dla dwóch zakładek) ---
+def _holdout_line() -> str | None:
+    """Uczciwy wynik testu poza próbą z ostatniego treningu (logs/pm10_model_report.txt), jeśli jest."""
+    rp = Path(__file__).resolve().parents[1] / "logs" / "pm10_model_report.txt"
+    try:
+        for ln in rp.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("RMSE test poza próbą"):
+                return ln
+    except OSError:
+        pass
+    return None
+
+def _metric_cols(m: dict, label: str):
+    c1, c2, c3 = st.columns(3)
+    c1.metric(f"MAE ({label})", "—" if m["n"] == 0 else f"{m['MAE']:.2f} µg/m³")
+    c2.metric(f"RMSE ({label})", "—" if m["n"] == 0 else f"{m['RMSE']:.2f} µg/m³")
+    c3.metric("Godzin w porównaniu", f"{m['n']}")
+
+def _pairs(df: pd.DataFrame) -> pd.DataFrame:
+    need = {"timestamp", "pm10_true", "pm10_pred"}
+    if df.empty or not need.issubset(df.columns):
+        return pd.DataFrame(columns=["timestamp", "y_true", "y_pred"])
+    o = df[["timestamp", "pm10_true", "pm10_pred"]].dropna()
+    return o.rename(columns={"pm10_true": "y_true", "pm10_pred": "y_pred"})
+
+# --- Tab 2a: Dopasowanie do historii (okres treningowy, przed TEST_START) ---
+with tab_fit:
+    st.subheader("Dopasowanie modelu do historii (przed " + TEST_START + ")")
+    st.warning(
+        "To NIE jest ocena modelu. Model uczył się na tych danych, więc błąd jest zaniżony. "
+        "Zakładka służy do kontroli, czy model w ogóle odtwarza przebieg PM10. "
+        "Uczciwy wynik jest w zakładce „Test i prognoza (od 2026)”."
+    )
+    fit_all = _pairs(forecast)
+    fit_all = fit_all[fit_all["timestamp"] < pd.Timestamp(TEST_START)]
+    if fit_all.empty:
+        st.info("Brak porównania pomiaru z prognozą w okresie treningowym (pm10_all_latest.csv).")
+    else:
+        lo, hi = fit_all["timestamp"].min().date(), fit_all["timestamp"].max().date()
+        d_to = st.date_input("Koniec okresu", value=hi, min_value=lo, max_value=hi, key="fit_to")
+        d_days = st.slider("Długość okresu (dni)", 7, 365, 90, key="fit_days")
+        t1 = pd.Timestamp(d_to) + pd.Timedelta(days=1)
+        t0 = t1 - pd.Timedelta(days=d_days)
+        fit = fit_all[(fit_all["timestamp"] >= t0) & (fit_all["timestamp"] < t1)]
+        _metric_cols(metrics_by_part(fit, "timestamp", "2100-01-01")["trening"], "dopasowanie")
+        if fit.empty:
+            st.info("W wybranym okresie nie ma danych.")
+        elif ALT:
+            long = fit.melt("timestamp", ["y_true", "y_pred"], var_name="seria", value_name="pm10")
+            long["seria"] = long["seria"].map({"y_true": "Pomiar rzeczywisty", "y_pred": "Dopasowanie modelu"})
+            ch = alt.Chart(long).mark_line(strokeWidth=1.5).encode(
+                x="timestamp:T", y=alt.Y("pm10:Q", title="PM10 [µg/m³]"),
+                color=alt.Color("seria:N", scale=alt.Scale(domain=["Pomiar rzeczywisty", "Dopasowanie modelu"],
+                                                           range=["#e45756", "#1f77b4"]), title="Legenda"))
+            st.altair_chart(ch.properties(height=320), use_container_width=True)
+        else:
+            st.line_chart(fit.set_index("timestamp")[["y_true", "y_pred"]])
+
+# --- Tab 2b: Test i prognoza (od TEST_START) ---
 with tab_compare:
-    st.subheader("Porównanie: pomiar PM10 vs prognoza PM10")
+    st.subheader("Test (od " + TEST_START + ") i prognoza na przyszłość")
+    _ho = _holdout_line()
+    st.info(
+        "Okres testowy: dane od " + TEST_START + ", na których model do oceny NIE był uczony. "
+        + (f"Wynik z ostatniego treningu: {_ho}. " if _ho else
+           "Wynik testu poza próbą powstaje przy treningu (`src/train_pm10_rf.py --test-start`, plik `logs/pm10_model_report.txt`); jeszcze go nie ma. ")
+        + "Krzywa „Prognoza AI (historia)” pochodzi z modelu uczonego tylko na danych sprzed " + TEST_START
+        + " (`train_pm10_rf.py --test-start`), więc liczby poniżej są oceną poza próbą. To prognoza na 1 godzinę "
+        "naprzód z prawdziwych pomiarów sprzed godziny; dokładność na 24–72 h jest w zakładce „Dokładność prognozy”."
+    )
+    _t = _pairs(forecast)
+    _t = _t[_t["timestamp"] >= pd.Timestamp(TEST_START)]
+    _metric_cols(metrics_by_part(_t, "timestamp", TEST_START)["test"], "okres testowy")
 
     if forecast_f.empty or "pm10_pred" not in forecast_f.columns:
         st.info("Brak danych prognozy w pm10_all_latest.csv")
@@ -552,6 +626,8 @@ with tab_compare:
         meas = hist_f if meas_src == "historia GIOŚ" else merged_f
         meas = meas[["timestamp", "pm10"]].dropna().sort_values("timestamp")
         fc = forecast_f.sort_values("timestamp")
+        fc = fc[fc["timestamp"] >= pd.Timestamp(TEST_START)]
+        meas = meas[meas["timestamp"] >= pd.Timestamp(TEST_START)]
 
         # jeśli brak last_meas_ts, ratunkowo użyj minimum z fc
         if last_meas_ts is None:

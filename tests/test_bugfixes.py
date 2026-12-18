@@ -1,7 +1,7 @@
 """
 Testy regresyjne dla błędów znalezionych i naprawionych w trakcie audytu pipeline'u:
 
-1. Wyciek targetu do cechy roll3/roll6 (rolling mean bez shift(1)) w features.py i train_pm10.py.
+1. Wyciek targetu do cechy roll3/roll6 (rolling mean bez shift(1)) w features.py.
 2. Błąd off-by-one w lagach >1 podczas iterative_forecast (utils_features.py).
 3. Przestawienie kolumn pogodowych przy doklejaniu danych Open-Meteo do imgw_synop_hourly.csv.
 4. Utrata poprawnej (falsy) wartości 0 dla PM2.5 z Airly przez `or`.
@@ -65,29 +65,6 @@ features.main()
     assert row["PM10_roll3"].iloc[0] == pytest.approx(expected_roll3)
     leaked_roll3 = np.mean(pm10[1:4])  # what the old buggy code (no shift) would have produced
     assert row["PM10_roll3"].iloc[0] != pytest.approx(leaked_roll3)
-
-
-def test_train_pm10_fallback_roll_excludes_current_value(tmp_path, monkeypatch):
-    mod = load_module_from_path("train_pm10_test", SRC / "train_pm10.py")
-
-    ts = pd.date_range("2026-01-01", periods=10, freq="h")
-    pm10 = [10, 12, 11, 40, 15, 14, 13, 12, 16, 18]
-    dfm = pd.DataFrame({"timestamp": ts, "PM10": pm10})
-
-    merged_path = tmp_path / "merged_hourly.csv"
-    dfm.to_csv(merged_path, index=False)
-    feats_path = tmp_path / "features_pm10.csv"
-
-    monkeypatch.setattr(mod, "MERGED_HOURLY_CSV", merged_path)
-    monkeypatch.setattr(mod, "FEATURES_PM10_CSV", feats_path)
-
-    result_path = mod.ensure_features_exist()
-    out = pd.read_csv(result_path, parse_dates=["timestamp"])
-
-    row = out[out["timestamp"] == ts[3]]
-    assert not row.empty
-    expected_roll3 = np.mean(pm10[0:3])
-    assert row["pm10_roll3"].iloc[0] == pytest.approx(expected_roll3)
 
 
 # --------------------------------------------------------------------------

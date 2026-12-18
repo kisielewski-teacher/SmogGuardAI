@@ -389,16 +389,17 @@ Tabela wszystkich wartości z kolorowaniem komórek wg norm:
 
 ### Automatyczna konfiguracja (zalecane)
 
-Uruchom jako administrator — kliknij prawym przyciskiem myszy na plik, wybierz „Uruchom jako administrator":
+Dwukrotnie kliknij plik (administrator nie jest potrzebny):
 
 ```bat
 setup_scheduler.bat
 ```
 
-> **Wymagane uprawnienia administratora.** Tworzenie zadań w Harmonogramie zadań Windows wymaga podniesionych
-> uprawnień — uruchomienie bez „Uruchom jako administrator" zakończy się błędem „Odmowa dostępu".
+> Zadanie działa na Twoim koncie, tylko gdy jesteś zalogowany, więc nie wymaga administratora. Jest też
+> ustawione na nadrabianie uruchomień pominiętych podczas uśpienia komputera. Starsze zadanie
+> `Powietrze_Slupsk_Hourly` (utworzone z uprawnieniami administratora) usuń plikiem `remove_scheduler.bat`.
 
-Skrypt utworzy zadanie o nazwie `Powietrze_Slupsk_Hourly`, które będzie uruchamiać `run_pipeline_scheduled.bat`
+Skrypt utworzy zadanie o nazwie `Powietrze_SmogGuard_Hourly`, które będzie uruchamiać `run_pipeline_scheduled.bat`
 co godzinę (pobieranie danych, trening, prognoza 72h — **bez** otwierania dashboardu). Dashboard uruchom
 osobno i zostaw włączony (`py -m streamlit run app/app_extended_multi.py`) — sam odświeży dane co minutę
 (cache TTL) i po każdym przebiegu Harmonogramu pokaże świeżą prognozę.
@@ -411,7 +412,7 @@ osobno i zostaw włączony (`py -m streamlit run app/app_extended_multi.py`) —
 
 1. Naciśnij `Win`, wpisz `Harmonogram zadań` i otwórz go.
 2. Kliknij „Utwórz zadanie podstawowe..." w prawym panelu.
-3. Nazwa: `Powietrze_Slupsk_Hourly`
+3. Nazwa: `Powietrze_SmogGuard_Hourly`
 4. Wyzwalacz: Co godzinę
 5. Akcja: Uruchom program → wskaż plik `C:\Programy\Powietrze\SmogGuardAI\run_pipeline_scheduled.bat`
 6. Kliknij Zakończ.

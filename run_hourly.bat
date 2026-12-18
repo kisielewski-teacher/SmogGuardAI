@@ -42,19 +42,17 @@ if errorlevel 1 echo [WARN] sensor_community_fetch.py zakonczyl sie kodem %ERROR
 
 "%PYTHON%" "%PROJ_DIR%\src\merge_hourly.py"
 if errorlevel 1 echo [WARN] merge_hourly.py zakonczyl sie kodem %ERRORLEVEL%
-REM === PIPELINE 2: TRENING ===
-"%PYTHON%" "%PROJ_DIR%\src\train_pm10.py" >> "%PROJ_DIR%\logs\train.log" 2>&1
-REM "%PYTHON%" "%PROJ_DIR%\src\train_pm25.py" >> "%PROJ_DIR%\logs\train_pm25.log" 2>&1  REM tymczasowo wylaczony - tylko PM10
+REM === PIPELINE 2: TRENING (model uczony tylko na danych sprzed 2026 - tak samo jak w run_full_pipeline.bat) ===
+"%PYTHON%" "%PROJ_DIR%\src\train_pm10_rf.py" --time-col timestamp --test-start 2026-01-01 --lags 1 3 6 12 24 --rolling 3 6 12 24 --n-estimators 300 >> "%PROJ_DIR%\logs\train_pm10_rf.log" 2>&1
+if errorlevel 1 echo [WARN] train_pm10_rf.py zakonczyl sie kodem %ERRORLEVEL%
 
-REM === PIPELINE 3: PREDYKCJA ===
-"%PYTHON%" "%PROJ_DIR%\src\predict.py" ^
-  --features "%PROJ_DIR%\data\features_pm10.csv" ^
-  --model "%PROJ_DIR%\models\pm10_rf.pkl" ^
-  --out "%PROJ_DIR%\outputs\pm10_pred_latest.csv" ^
-  >> "%PROJ_DIR%\logs\predict.log" 2>&1
-
-REM "%PYTHON%" "%PROJ_DIR%\src\predict_pm25.py" >> "%PROJ_DIR%\logs\predict_pm25.log" 2>&1  REM tymczasowo wylaczona - tylko PM10
-
+REM === PIPELINE 3: PREDYKCJA (pipeline PM10 + prognoza bezposrednia na przyszle godziny) ===
+"%PYTHON%" "%PROJ_DIR%\src\predict_pm10.py" --features "%PROJ_DIR%\data\merged_hourly.csv" --model "%PROJ_DIR%\models\pm10_pipeline.pkl" --out "%PROJ_DIR%\outputs\pm10_pred_latest.csv" --horizon 72 --align-to "%PROJ_DIR%\data\gios_slupsk.csv" >> "%PROJ_DIR%\logs\predict.log" 2>&1
+if errorlevel 1 echo [WARN] predict_pm10.py zakonczyl sie kodem %ERRORLEVEL%
+"%PYTHON%" "%PROJ_DIR%\src\direct_forecast.py" train --max-age-hours 24 >> "%PROJ_DIR%\logs\direct_forecast.log" 2>&1
+if errorlevel 1 echo [WARN] direct_forecast train zakonczyl sie kodem %ERRORLEVEL%
+"%PYTHON%" "%PROJ_DIR%\src\direct_forecast.py" predict >> "%PROJ_DIR%\logs\direct_forecast.log" 2>&1
+if errorlevel 1 echo [WARN] direct_forecast predict zakonczyl sie kodem %ERRORLEVEL%
 
 "%PYTHON%" "%PROJ_DIR%\src\merge_pm10_results.py" ^
   --backtest "%PROJ_DIR%\data\gios_slupsk.csv" ^

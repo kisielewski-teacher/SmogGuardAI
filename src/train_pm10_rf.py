@@ -259,6 +259,22 @@ def chronological_split(df: pd.DataFrame, time_col: str, test_size: float = 0.2)
     return df_sorted.iloc[:split], df_sorted.iloc[split:]
 
 
+def split_train_valid(df: pd.DataFrame, time_col: str, test_size: float = 0.2, test_start: Optional[str] = None):
+    """Trening/walidacja. Z test_start: trening = wszystko PRZED ta data, walidacja = od niej (stala granica,
+    nie przesuwa sie z przyrostem danych). Bez test_start (lub gdy przed ta data nie ma danych): ostatnie test_size wierszy."""
+    if test_start is not None:
+        d = df.copy()
+        d[time_col] = pd.to_datetime(d[time_col], errors="coerce")
+        d = d.dropna(subset=[time_col]).sort_values(time_col)
+        start = pd.Timestamp(test_start)
+        tr, va = d[d[time_col] < start], d[d[time_col] >= start]
+        if len(tr) and len(va):
+            return tr, va
+        print(f"[WARN] Podzial po dacie {test_start} niemozliwy (trening={len(tr)}, walidacja={len(va)}) - "
+              f"uzywam ostatnich {test_size:.0%} wierszy.")
+    return chronological_split(df, time_col=time_col, test_size=test_size)
+
+
 # -------------------------------
 # Trenowanie
 # -------------------------------
@@ -270,6 +286,7 @@ def train(
     lags: Tuple[int, ...] = (1, 3, 6, 12, 24),
     rolling: Tuple[int, ...] = (3, 6, 12, 24),
     test_size: float = 0.2,
+    test_start: Optional[str] = None,
     n_estimators: int = 500,
     max_depth: Optional[int] = None,
     min_samples_leaf: int = 10,
@@ -375,7 +392,7 @@ def train(
         return
 
     # Podział czasowy
-    train_df, valid_df = chronological_split(df, time_col=time_col, test_size=test_size)
+    train_df, valid_df = split_train_valid(df, time_col, test_size, test_start)
 
     # Pipeline
     config = FeatureConfig(
@@ -461,6 +478,14 @@ def train(
         # 'pm10_' — inaczej trening PM2.5 nadpisywałby raporty PM10 (ten sam plik).
         model_stem = os.path.splitext(os.path.basename(model_out))[0]
         report_prefix = model_stem.replace("_pipeline", "")
+        # Wynik na tescie poza proba (tylko gdy walidacja to okres po test_start, a trening cala wczesniejsza historia);
+        # czyta go panel (zakladka "Test i prognoza").
+        if test_start is not None and pd.to_datetime(train_df[time_col]).max() < pd.Timestamp(test_start) <= pd.to_datetime(valid_df[time_col]).min():
+            logs_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(model_out))), "logs")
+            os.makedirs(logs_dir, exist_ok=True)
+            with open(os.path.join(logs_dir, f"{report_prefix}_model_report.txt"), "w", encoding="utf-8") as f:
+                f.write(f"RMSE test poza próbą (od {test_start}): {rmse:.3f}; MAE: {mae:.3f}; "
+                        f"wiersze trening/test: {len(train_df)}/{len(valid_df)}\n")
         imp_path = os.path.join(os.path.dirname(model_out), f"{report_prefix}_feature_importances.csv")
         imp_df.to_csv(imp_path, index=False)
         trees_txt_path = os.path.join(os.path.dirname(model_out), f"{report_prefix}_trees.txt")
@@ -494,6 +519,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--lags", type=int, nargs="*", default=[1, 3, 6, 12, 24], help="Lagi celu (godziny)")
     p.add_argument("--rolling", type=int, nargs="*", default=[3, 6, 12, 24], help="Okna średnich kroczących (godziny)")
     p.add_argument("--test-size", type=float, default=0.2, help="Udział zbioru walidacyjnego (chronologicznie)")
+    p.add_argument("--test-start", type=str, default=None,
+                   help="Twarda granica trening/test (np. 2026-01-01): uczenie tylko na danych sprzed tej daty")
     p.add_argument("--n-estimators", type=int, default=500, help="Liczba drzew w lesie")
     p.add_argument("--max-depth", type=int, default=None, help="Maksymalna głębokość drzew (None=bez limitu)")
     p.add_argument("--min-samples-leaf", type=int, default=10,
@@ -521,6 +548,7 @@ def main():
         lags=tuple(args.lags),
         rolling=tuple(args.rolling),
         test_size=args.test_size,
+        test_start=args.test_start,
         n_estimators=args.n_estimators,
         max_depth=args.max_depth,
         min_samples_leaf=args.min_samples_leaf,

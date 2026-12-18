@@ -28,7 +28,8 @@ MODELS = ROOT / 'models'
 # NO2/O3 wyłączone (2026-09-27): stacja GIOŚ w Słupsku nie ma tych czujników i żadne inne źródło
 # (Syngeos, IMGW) też ich nie mierzy — 0 próbek, train_no2.py/train_o3.py zawsze kończą się błędem.
 # Zob. ToDo.md. Skrypty zostają w src/ na wypadek, gdyby stacja kiedyś dostała te czujniki.
-TRAIN_SCRIPTS = ['train_pm10.py', 'train_pm25.py']
+# PM10 uczy train_pm10_rf.py z --test-start (patrz run_full_pipeline.bat), wiec tutaj tylko PM2.5.
+TRAIN_SCRIPTS = ['train_pm25.py']
 PREDICT_SCRIPTS = ['predict_pm10.py', 'predict_pm25.py']
 
 # Pełne ścieżki do skryptów w src/

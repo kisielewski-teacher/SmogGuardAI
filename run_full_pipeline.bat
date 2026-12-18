@@ -50,7 +50,7 @@ if %RC% neq 0 echo [WARN] features.py failed
 
 echo.
 echo [STEP] 4/14 - Trening modelu PM10 (pipeline)
-"%PY%" "%PROJ_DIR%\src\train_pm10_rf.py" --time-col timestamp --lags 1 3 6 12 24 --rolling 3 6 12 24 --n-estimators 300 >>"%PROJ_DIR%\logs\train_pm10_rf.log" 2>&1
+"%PY%" "%PROJ_DIR%\src\train_pm10_rf.py" --time-col timestamp --test-start 2026-01-01 --lags 1 3 6 12 24 --rolling 3 6 12 24 --n-estimators 300 >>"%PROJ_DIR%\logs\train_pm10_rf.log" 2>&1
 set "RC=%ERRORLEVEL%"
 if %RC% neq 0 echo [WARN] train_pm10_rf failed
 
