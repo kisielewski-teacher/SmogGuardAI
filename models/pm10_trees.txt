@@ -1,98 +1,98 @@
 
 --- Drzewo #0 (max_depth=3) ---
-|--- PM10_lag1 <= 25.98
-|   |--- PM10_rollmean3 <= 13.16
-|   |   |--- PM10_lag1 <= 8.48
-|   |   |   |--- PM10_lag1 <= 6.03
+|--- PM10_lag1 <= 25.63
+|   |--- PM10_rollmean3 <= 13.17
+|   |   |--- PM10_lag1 <= 8.46
+|   |   |   |--- PM10_lag1 <= 6.00
+|   |   |   |   |--- truncated branch of depth 19
+|   |   |   |--- PM10_lag1 >  6.00
 |   |   |   |   |--- truncated branch of depth 18
-|   |   |   |--- PM10_lag1 >  6.03
+|   |   |--- PM10_lag1 >  8.46
+|   |   |   |--- PM10_rollmean3 <= 11.04
+|   |   |   |   |--- truncated branch of depth 21
+|   |   |   |--- PM10_rollmean3 >  11.04
 |   |   |   |   |--- truncated branch of depth 20
-|   |   |--- PM10_lag1 >  8.48
-|   |   |   |--- PM10_lag1 <= 11.61
-|   |   |   |   |--- truncated branch of depth 22
-|   |   |   |--- PM10_lag1 >  11.61
-|   |   |   |   |--- truncated branch of depth 20
-|   |--- PM10_rollmean3 >  13.16
-|   |   |--- PM10_lag1 <= 17.59
-|   |   |   |--- PM10_lag1 <= 14.64
-|   |   |   |   |--- truncated branch of depth 22
-|   |   |   |--- PM10_lag1 >  14.64
-|   |   |   |   |--- truncated branch of depth 15
-|   |   |--- PM10_lag1 >  17.59
+|   |--- PM10_rollmean3 >  13.17
+|   |   |--- PM10_lag1 <= 17.47
+|   |   |   |--- PM10_lag1 <= 14.49
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |   |--- PM10_lag1 >  14.49
+|   |   |   |   |--- truncated branch of depth 21
+|   |   |--- PM10_lag1 >  17.47
 |   |   |   |--- PM10_rollmean3 <= 20.60
-|   |   |   |   |--- truncated branch of depth 19
+|   |   |   |   |--- truncated branch of depth 20
 |   |   |   |--- PM10_rollmean3 >  20.60
-|   |   |   |   |--- truncated branch of depth 19
-|--- PM10_lag1 >  25.98
-|   |--- PM10_lag1 <= 45.01
-|   |   |--- PM10_lag1 <= 33.57
-|   |   |   |--- PM10_rollmean12 <= 18.49
-|   |   |   |   |--- truncated branch of depth 9
-|   |   |   |--- PM10_rollmean12 >  18.49
-|   |   |   |   |--- truncated branch of depth 17
-|   |   |--- PM10_lag1 >  33.57
-|   |   |   |--- PM10_rollmean3 <= 28.55
-|   |   |   |   |--- truncated branch of depth 6
-|   |   |   |--- PM10_rollmean3 >  28.55
-|   |   |   |   |--- truncated branch of depth 12
-|   |--- PM10_lag1 >  45.01
-|   |   |--- PM10_rollmean3 <= 65.90
-|   |   |   |--- PM10_rollmean3 <= 43.73
-|   |   |   |   |--- truncated branch of depth 7
-|   |   |   |--- PM10_rollmean3 >  43.73
+|   |   |   |   |--- truncated branch of depth 15
+|--- PM10_lag1 >  25.63
+|   |--- PM10_lag1 <= 45.00
+|   |   |--- PM10_lag1 <= 32.07
+|   |   |   |--- PM10_rollmean12 <= 16.99
 |   |   |   |   |--- truncated branch of depth 10
+|   |   |   |--- PM10_rollmean12 >  16.99
+|   |   |   |   |--- truncated branch of depth 14
+|   |   |--- PM10_lag1 >  32.07
+|   |   |   |--- PM10_rollmean3 <= 28.51
+|   |   |   |   |--- truncated branch of depth 6
+|   |   |   |--- PM10_rollmean3 >  28.51
+|   |   |   |   |--- truncated branch of depth 13
+|   |--- PM10_lag1 >  45.00
+|   |   |--- PM10_rollmean3 <= 65.90
+|   |   |   |--- PM10_rollmean3 <= 46.71
+|   |   |   |   |--- truncated branch of depth 8
+|   |   |   |--- PM10_rollmean3 >  46.71
+|   |   |   |   |--- truncated branch of depth 8
 |   |   |--- PM10_rollmean3 >  65.90
 |   |   |   |--- PM10_lag1 <= 77.92
-|   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |--- truncated branch of depth 5
 |   |   |   |--- PM10_lag1 >  77.92
-|   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- truncated branch of depth 4
 
 
 --- Drzewo #1 (max_depth=3) ---
-|--- PM10_lag1 <= 25.99
-|   |--- PM10_rollmean3 <= 13.17
-|   |   |--- PM10_lag1 <= 8.46
-|   |   |   |--- PM10_lag1 <= 5.89
-|   |   |   |   |--- truncated branch of depth 17
-|   |   |   |--- PM10_lag1 >  5.89
-|   |   |   |   |--- truncated branch of depth 22
-|   |   |--- PM10_lag1 >  8.46
-|   |   |   |--- PM10_lag1 <= 11.62
-|   |   |   |   |--- truncated branch of depth 16
-|   |   |   |--- PM10_lag1 >  11.62
-|   |   |   |   |--- truncated branch of depth 18
-|   |--- PM10_rollmean3 >  13.17
-|   |   |--- PM10_lag1 <= 18.50
-|   |   |   |--- PM10_lag1 <= 14.49
-|   |   |   |   |--- truncated branch of depth 16
-|   |   |   |--- PM10_lag1 >  14.49
-|   |   |   |   |--- truncated branch of depth 21
-|   |   |--- PM10_lag1 >  18.50
-|   |   |   |--- PM10_rollmean3 <= 20.67
-|   |   |   |   |--- truncated branch of depth 19
-|   |   |   |--- PM10_rollmean3 >  20.67
-|   |   |   |   |--- truncated branch of depth 15
-|--- PM10_lag1 >  25.99
-|   |--- PM10_lag1 <= 49.58
-|   |   |--- PM10_lag1 <= 33.51
-|   |   |   |--- PM10_rollmean3 <= 29.63
-|   |   |   |   |--- truncated branch of depth 16
-|   |   |   |--- PM10_rollmean3 >  29.63
-|   |   |   |   |--- truncated branch of depth 12
-|   |   |--- PM10_lag1 >  33.51
-|   |   |   |--- PM10_rollmean3 <= 35.56
+|--- PM10_lag1 <= 26.57
+|   |--- PM10_rollmean3 <= 14.10
+|   |   |--- PM10_lag1 <= 8.01
+|   |   |   |--- PM10_rollmean3 <= 5.52
 |   |   |   |   |--- truncated branch of depth 13
-|   |   |   |--- PM10_rollmean3 >  35.56
+|   |   |   |--- PM10_rollmean3 >  5.52
+|   |   |   |   |--- truncated branch of depth 19
+|   |   |--- PM10_lag1 >  8.01
+|   |   |   |--- PM10_rollmean3 <= 10.97
+|   |   |   |   |--- truncated branch of depth 21
+|   |   |   |--- PM10_rollmean3 >  10.97
+|   |   |   |   |--- truncated branch of depth 20
+|   |--- PM10_rollmean3 >  14.10
+|   |   |--- PM10_lag1 <= 19.25
+|   |   |   |--- PM10_lag1 <= 16.98
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |   |--- PM10_lag1 >  16.98
+|   |   |   |   |--- truncated branch of depth 19
+|   |   |--- PM10_lag1 >  19.25
+|   |   |   |--- PM10_rollmean3 <= 22.13
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |   |--- PM10_rollmean3 >  22.13
+|   |   |   |   |--- truncated branch of depth 15
+|--- PM10_lag1 >  26.57
+|   |--- PM10_lag1 <= 45.64
+|   |   |--- PM10_lag1 <= 35.50
+|   |   |   |--- PM10_rollmean3 <= 29.78
+|   |   |   |   |--- truncated branch of depth 14
+|   |   |   |--- PM10_rollmean3 >  29.78
+|   |   |   |   |--- truncated branch of depth 15
+|   |   |--- PM10_lag1 >  35.50
+|   |   |   |--- PM10_lag3 <= 26.06
+|   |   |   |   |--- truncated branch of depth 5
+|   |   |   |--- PM10_lag3 >  26.06
 |   |   |   |   |--- truncated branch of depth 10
-|   |--- PM10_lag1 >  49.58
-|   |   |--- PM10_lag1 <= 74.93
-|   |   |   |--- PM10_rollmean3 <= 52.12
+|   |--- PM10_lag1 >  45.64
+|   |   |--- PM10_lag1 <= 64.88
+|   |   |   |--- PM10_lag1 <= 56.24
 |   |   |   |   |--- truncated branch of depth 8
-|   |   |   |--- PM10_rollmean3 >  52.12
-|   |   |   |   |--- truncated branch of depth 8
-|   |   |--- PM10_lag1 >  74.93
-|   |   |   |--- PM10_rollmean24 <= 27.73
-|   |   |   |   |--- value: [43.36]
-|   |   |   |--- PM10_rollmean24 >  27.73
+|   |   |   |--- PM10_lag1 >  56.24
+|   |   |   |   |--- truncated branch of depth 6
+|   |   |--- PM10_lag1 >  64.88
+|   |   |   |--- PM10_rollmean24 <= 27.24
+|   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- PM10_rollmean24 >  27.24
 |   |   |   |   |--- truncated branch of depth 5
 
