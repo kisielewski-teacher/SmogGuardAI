@@ -1,98 +1,98 @@
 
 --- Drzewo #0 (max_depth=3) ---
-|--- PM2.5_lag1 <= 29.54
-|   |--- PM2.5_rollmean3 <= 13.24
-|   |   |--- PM2.5_rollmean3 <= 7.77
+|--- PM2.5_lag1 <= 32.19
+|   |--- PM2.5_rollmean3 <= 13.29
+|   |   |--- PM2.5_rollmean3 <= 7.76
 |   |   |   |--- PM2.5_lag1 <= 4.87
-|   |   |   |   |--- truncated branch of depth 25
+|   |   |   |   |--- truncated branch of depth 20
 |   |   |   |--- PM2.5_lag1 >  4.87
-|   |   |   |   |--- truncated branch of depth 22
-|   |   |--- PM2.5_rollmean3 >  7.77
-|   |   |   |--- PM2.5_lag1 <= 10.09
-|   |   |   |   |--- truncated branch of depth 20
-|   |   |   |--- PM2.5_lag1 >  10.09
+|   |   |   |   |--- truncated branch of depth 21
+|   |   |--- PM2.5_rollmean3 >  7.76
+|   |   |   |--- PM2.5_rollmean24 <= 11.80
+|   |   |   |   |--- truncated branch of depth 23
+|   |   |   |--- PM2.5_rollmean24 >  11.80
 |   |   |   |   |--- truncated branch of depth 17
-|   |--- PM2.5_rollmean3 >  13.24
-|   |   |--- PM2.5_rollmean3 <= 20.12
-|   |   |   |--- PM2.5_lag1 <= 15.42
-|   |   |   |   |--- truncated branch of depth 20
-|   |   |   |--- PM2.5_lag1 >  15.42
+|   |--- PM2.5_rollmean3 >  13.29
+|   |   |--- PM2.5_lag1 <= 22.20
+|   |   |   |--- PM2.5_rollmean3 <= 16.60
+|   |   |   |   |--- truncated branch of depth 15
+|   |   |   |--- PM2.5_rollmean3 >  16.60
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |--- PM2.5_lag1 >  22.20
+|   |   |   |--- PM2.5_rollmean3 <= 24.32
+|   |   |   |   |--- truncated branch of depth 14
+|   |   |   |--- PM2.5_rollmean3 >  24.32
 |   |   |   |   |--- truncated branch of depth 16
-|   |   |--- PM2.5_rollmean3 >  20.12
-|   |   |   |--- PM2.5_lag1 <= 23.64
-|   |   |   |   |--- truncated branch of depth 19
-|   |   |   |--- PM2.5_lag1 >  23.64
-|   |   |   |   |--- truncated branch of depth 13
-|--- PM2.5_lag1 >  29.54
-|   |--- PM2.5_lag1 <= 56.06
-|   |   |--- PM2.5_lag1 <= 39.67
-|   |   |   |--- PM2.5_rollmean24 <= 29.42
-|   |   |   |   |--- truncated branch of depth 12
-|   |   |   |--- PM2.5_rollmean24 >  29.42
+|--- PM2.5_lag1 >  32.19
+|   |--- PM2.5_lag1 <= 66.76
+|   |   |--- PM2.5_lag1 <= 46.65
+|   |   |   |--- PM2.5_rollmean3 <= 37.65
+|   |   |   |   |--- truncated branch of depth 15
+|   |   |   |--- PM2.5_rollmean3 >  37.65
+|   |   |   |   |--- truncated branch of depth 14
+|   |   |--- PM2.5_lag1 >  46.65
+|   |   |   |--- PM2.5_rollmean3 <= 48.81
 |   |   |   |   |--- truncated branch of depth 10
-|   |   |--- PM2.5_lag1 >  39.67
-|   |   |   |--- PM2.5_rollmean3 <= 35.40
-|   |   |   |   |--- truncated branch of depth 6
-|   |   |   |--- PM2.5_rollmean3 >  35.40
-|   |   |   |   |--- truncated branch of depth 11
-|   |--- PM2.5_lag1 >  56.06
-|   |   |--- PM2.5_rollmean3 <= 82.16
-|   |   |   |--- PM2.5_rollmean12 <= 32.12
+|   |   |   |--- PM2.5_rollmean3 >  48.81
+|   |   |   |   |--- truncated branch of depth 10
+|   |--- PM2.5_lag1 >  66.76
+|   |   |--- PM2.5_rollmean3 <= 99.35
+|   |   |   |--- PM2.5_rollmean12 <= 38.84
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- PM2.5_rollmean12 >  32.12
-|   |   |   |   |--- truncated branch of depth 11
-|   |   |--- PM2.5_rollmean3 >  82.16
-|   |   |   |--- PM2.5_lag1 <= 95.74
+|   |   |   |--- PM2.5_rollmean12 >  38.84
+|   |   |   |   |--- truncated branch of depth 12
+|   |   |--- PM2.5_rollmean3 >  99.35
+|   |   |   |--- PM2.5_lag1 <= 115.77
 |   |   |   |   |--- truncated branch of depth 4
-|   |   |   |--- PM2.5_lag1 >  95.74
+|   |   |   |--- PM2.5_lag1 >  115.77
 |   |   |   |   |--- truncated branch of depth 3
 
 
 --- Drzewo #1 (max_depth=3) ---
-|--- PM2.5_lag1 <= 29.41
-|   |--- PM2.5_rollmean3 <= 13.04
-|   |   |--- PM2.5_rollmean3 <= 7.47
-|   |   |   |--- PM2.5_lag1 <= 4.51
-|   |   |   |   |--- truncated branch of depth 23
-|   |   |   |--- PM2.5_lag1 >  4.51
-|   |   |   |   |--- truncated branch of depth 20
-|   |   |--- PM2.5_rollmean3 >  7.47
-|   |   |   |--- PM2.5_lag1 <= 10.45
+|--- PM2.5_lag1 <= 35.56
+|   |--- PM2.5_rollmean3 <= 14.31
+|   |   |--- PM2.5_rollmean3 <= 7.81
+|   |   |   |--- PM2.5_lag1 <= 4.75
+|   |   |   |   |--- truncated branch of depth 22
+|   |   |   |--- PM2.5_lag1 >  4.75
 |   |   |   |   |--- truncated branch of depth 21
-|   |   |   |--- PM2.5_lag1 >  10.45
-|   |   |   |   |--- truncated branch of depth 19
-|   |--- PM2.5_rollmean3 >  13.04
-|   |   |--- PM2.5_lag1 <= 21.06
-|   |   |   |--- PM2.5_rollmean3 <= 16.90
-|   |   |   |   |--- truncated branch of depth 24
-|   |   |   |--- PM2.5_rollmean3 >  16.90
+|   |   |--- PM2.5_rollmean3 >  7.81
+|   |   |   |--- PM2.5_rollmean24 <= 11.15
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |   |--- PM2.5_rollmean24 >  11.15
+|   |   |   |   |--- truncated branch of depth 15
+|   |--- PM2.5_rollmean3 >  14.31
+|   |   |--- PM2.5_lag1 <= 25.46
+|   |   |   |--- PM2.5_lag1 <= 18.47
+|   |   |   |   |--- truncated branch of depth 20
+|   |   |   |--- PM2.5_lag1 >  18.47
 |   |   |   |   |--- truncated branch of depth 16
-|   |   |--- PM2.5_lag1 >  21.06
-|   |   |   |--- PM2.5_rollmean3 <= 21.76
+|   |   |--- PM2.5_lag1 >  25.46
+|   |   |   |--- PM2.5_rollmean3 <= 27.71
 |   |   |   |   |--- truncated branch of depth 17
-|   |   |   |--- PM2.5_rollmean3 >  21.76
-|   |   |   |   |--- truncated branch of depth 16
-|--- PM2.5_lag1 >  29.41
-|   |--- PM2.5_lag1 <= 55.13
-|   |   |--- PM2.5_lag1 <= 39.66
-|   |   |   |--- PM2.5_rollmean12 <= 27.55
+|   |   |   |--- PM2.5_rollmean3 >  27.71
 |   |   |   |   |--- truncated branch of depth 13
-|   |   |   |--- PM2.5_rollmean12 >  27.55
-|   |   |   |   |--- truncated branch of depth 14
-|   |   |--- PM2.5_lag1 >  39.66
-|   |   |   |--- PM2.5_rollmean3 <= 44.82
-|   |   |   |   |--- truncated branch of depth 10
-|   |   |   |--- PM2.5_rollmean3 >  44.82
+|--- PM2.5_lag1 >  35.56
+|   |--- PM2.5_lag1 <= 66.66
+|   |   |--- PM2.5_lag1 <= 47.95
+|   |   |   |--- PM2.5_rollmean12 <= 33.31
+|   |   |   |   |--- truncated branch of depth 13
+|   |   |   |--- PM2.5_rollmean12 >  33.31
 |   |   |   |   |--- truncated branch of depth 12
-|   |--- PM2.5_lag1 >  55.13
-|   |   |--- PM2.5_lag1 <= 74.70
-|   |   |   |--- PM2.5_lag1 <= 67.91
+|   |   |--- PM2.5_lag1 >  47.95
+|   |   |   |--- PM2.5_rollmean3 <= 54.19
+|   |   |   |   |--- truncated branch of depth 11
+|   |   |   |--- PM2.5_rollmean3 >  54.19
 |   |   |   |   |--- truncated branch of depth 8
-|   |   |   |--- PM2.5_lag1 >  67.91
+|   |--- PM2.5_lag1 >  66.66
+|   |   |--- PM2.5_lag1 <= 90.32
+|   |   |   |--- PM2.5_lag1 <= 82.11
+|   |   |   |   |--- truncated branch of depth 8
+|   |   |   |--- PM2.5_lag1 >  82.11
 |   |   |   |   |--- truncated branch of depth 4
-|   |   |--- PM2.5_lag1 >  74.70
-|   |   |   |--- PM2.5_lag1 <= 94.79
+|   |   |--- PM2.5_lag1 >  90.32
+|   |   |   |--- PM2.5_lag1 <= 114.62
 |   |   |   |   |--- truncated branch of depth 5
-|   |   |   |--- PM2.5_lag1 >  94.79
+|   |   |   |--- PM2.5_lag1 >  114.62
 |   |   |   |   |--- truncated branch of depth 4
 
