@@ -3,7 +3,7 @@ MODEL PM2.5 — BOOTSTRAP NA DANYCH SZACOWANYCH (nie w pełni zweryfikowanych)
 Wygenerowano przez: src/estimate_pm25_from_pm10.py
 
 Dlaczego bootstrap: lokalne źródło PM2.5 dla Słupska (Syngeos) nie ma API
-archiwalnego, tylko bieżący odczyt. Zebrano dotąd 27 realnych,
+archiwalnego, tylko bieżący odczyt. Zebrano dotąd 32 realnych,
 równoległych pomiarów PM2.5+PM10 — za mało na trening Random Forest (próg: 72).
 
 Metodologia: PM2.5_szacowane = PM10_realne x współczynnik(sezon).
@@ -11,11 +11,11 @@ Współczynnik = mediana PM2.5/PM10 z realnych par, osobno dla sezonu
 grzewczego i pozostałego okresu (bo spalanie zmienia relację drobny/gruby pył).
 
 Współczynniki:
-- sezon grzewczy (XI-III), n=15: 1.098
+- sezon grzewczy (XI-III), n=20: 1.246
 - pozostały okres, n=12: 0.593
-- globalny (fallback), n=27: 0.791
+- globalny (fallback), n=32: 0.969
 
-Dane treningowe: 28 realnych pomiarów PM2.5 + 41116 godzin szacowanych z PM10.
+Dane treningowe: 33 realnych pomiarów PM2.5 + 41116 godzin szacowanych z PM10.
 
 WAŻNE: to NIE są zweryfikowane pomiary. To statystyczny szacunek z bardzo
 małej próby kalibracyjnej (wysoka wariancja: odchylenie std. współczynnika
