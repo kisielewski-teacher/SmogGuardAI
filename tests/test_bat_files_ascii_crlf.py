@@ -64,3 +64,12 @@ def test_harmonogram_uruchamia_potok_bez_okna():
     vbs = (root / "run_hidden.vbs").read_bytes()
     assert all(b < 128 for b in vbs) and b"run_pipeline_scheduled.bat" in vbs and b", 0, True" in vbs
     assert "wscript.exe" in (root / "setup_scheduler.ps1").read_text(encoding="ascii")
+
+
+def test_instalator_pobiera_modele_lfs():
+    # ZIP z GitHuba nie zawiera zawartosci LFS, wiec instalator musi pobrac modele osobno
+    from pathlib import Path
+    txt = (Path(__file__).resolve().parent.parent / "Instaluj_SmogGuardAI.bat").read_text(encoding="utf-8")
+    assert "media.githubusercontent.com/media/" in txt
+    for m in ("pm10_direct.pkl", "pm10_pipeline.pkl", "pm25_pipeline.pkl"):
+        assert m in txt
