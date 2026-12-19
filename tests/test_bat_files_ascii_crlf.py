@@ -70,6 +70,8 @@ def test_instalator_pobiera_modele_lfs():
     # ZIP z GitHuba nie zawiera zawartosci LFS, wiec instalator musi pobrac modele osobno
     from pathlib import Path
     txt = (Path(__file__).resolve().parent.parent / "Instaluj_SmogGuardAI.bat").read_text(encoding="utf-8")
-    assert "media.githubusercontent.com/media/" in txt
+    assert "pobierz_modele_lfs.ps1" in txt
+    ps = (Path(__file__).resolve().parent.parent / "pobierz_modele_lfs.ps1").read_text(encoding="utf-8")
+    assert "info/lfs/objects/batch" in ps and "SHA256" in ps
     for m in ("pm10_direct.pkl", "pm10_pipeline.pkl", "pm25_pipeline.pkl"):
-        assert m in txt
+        assert m in ps
