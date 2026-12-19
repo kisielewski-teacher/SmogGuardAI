@@ -14,3 +14,4 @@ __pycache__/
 .claude/
 .vscode/
 /docs/prezentacja/prezentacja.html
+/outputs/*_latest.csv
